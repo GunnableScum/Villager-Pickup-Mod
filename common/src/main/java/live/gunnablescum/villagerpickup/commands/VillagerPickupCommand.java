@@ -15,6 +15,13 @@ import static net.minecraft.commands.Commands.literal;
 
 public class VillagerPickupCommand {
 
+    #if MC_26_4
+    // 26.4 Fabric rejects plain lambdas; it needs vanilla's PermissionProviderCheck.
+    private static final java.util.function.Predicate<CommandSourceStack> OWNER = net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_OWNER));
+    #else
+    private static final java.util.function.Predicate<CommandSourceStack> OWNER = source -> source.permissions().hasPermission(Permissions.COMMANDS_OWNER);
+    #endif
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(literal("villager-pickup")
                 .then(literal("status").executes(context -> {
@@ -23,12 +30,12 @@ public class VillagerPickupCommand {
                     context.getSource().sendSystemMessage(getStatusOfBool("allow_villager_rename_with_anvil", "Villager Anvil Renaming"));
                     return 1;
                 }))
-                .then(literal("reload").requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_OWNER)).executes(context -> {
+                .then(literal("reload").requires(OWNER).executes(context -> {
                     ConfigurationHandler.reloadConfig();
                     context.getSource().sendSuccess(() -> Component.literal("Config Reload successful.").withStyle(ChatFormatting.GREEN), true);
                     return 1;
                 }))
-                .then(literal("config-gui").requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_OWNER)).executes(context -> {
+                .then(literal("config-gui").requires(OWNER).executes(context -> {
                     if(context.getSource().isPlayer()) {
                         ServerPlayer player = context.getSource().getPlayer();
                         context.getSource().sendSuccess(() -> Component.literal("Editing Villager-Pickup Config...").withStyle(ChatFormatting.GRAY), true);

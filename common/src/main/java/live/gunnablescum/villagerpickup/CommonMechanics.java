@@ -31,7 +31,7 @@ public class CommonMechanics {
 
         #if MC_26_1
         if(entity.getType() != net.minecraft.world.entity.EntityType.VILLAGER) return InteractionResult.PASS; // Don't do anything if it's not a villager.
-        #elif MC_26_2 || MC_26_3
+        #elif MC_26_2 || MC_26_3 || MC_26_4
         if(entity.getType() != net.minecraft.world.entity.EntityTypes.VILLAGER) return InteractionResult.PASS; // Don't do anything if it's not a villager.
         #endif
 
@@ -47,7 +47,7 @@ public class CommonMechanics {
         else {
             #if MC_26_1 || MC_26_2
             player.drop(spawnEgg, true);
-            #elif MC_26_3
+            #elif MC_26_3 || MC_26_4
             player.drop(spawnEgg, true, net.minecraft.util.Prediction.SERVER_ONLY);
             #endif
         }
@@ -71,7 +71,7 @@ public class CommonMechanics {
         #if MC_26_1
         nbt.putString("id", net.minecraft.world.entity.EntityType.VILLAGER.getDescriptionId());
         Optional<Holder<Item>> spawnEgg = SpawnEggItem.byId(net.minecraft.world.entity.EntityType.VILLAGER);
-        #elif MC_26_2 || MC_26_3
+        #elif MC_26_2 || MC_26_3 || MC_26_4
         nbt.putString("id", net.minecraft.world.entity.EntityTypes.VILLAGER.getDescriptionId());
         Optional<Holder<Item>> spawnEgg = SpawnEggItem.byId(net.minecraft.world.entity.EntityTypes.VILLAGER);
         #endif
@@ -85,7 +85,7 @@ public class CommonMechanics {
         DataComponentPatch.Builder changes = DataComponentPatch.builder()
                 #if MC_26_1
                 .set(DataComponents.ENTITY_DATA, TypedEntityData.of(net.minecraft.world.entity.EntityType.VILLAGER, nbt.buildResult()))
-                #elif MC_26_2 || MC_26_3
+                #elif MC_26_2 || MC_26_3 || MC_26_4
                 .set(DataComponents.ENTITY_DATA, TypedEntityData.of(net.minecraft.world.entity.EntityTypes.VILLAGER, nbt.buildResult()))
                 #endif
                 .set(DataComponents.LORE, loreData);
